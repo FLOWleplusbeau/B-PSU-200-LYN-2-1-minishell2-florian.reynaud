@@ -15,6 +15,8 @@ SRC	=	src/main.c	\
 		src/builtin_command/setenv.c	\
 		src/builtin_command/unsetenv.c	\
 		src/my_perror.c	\
+		src/ast/ast.c	\
+		src/ast/parse.c	\
 
 
 NAME = mysh

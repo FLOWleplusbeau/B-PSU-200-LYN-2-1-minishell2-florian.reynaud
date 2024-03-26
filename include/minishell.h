@@ -12,6 +12,35 @@
     #define MAX_TOKENS 64
     #define MAX_TOKEN_SIZE 64
 
+typedef enum {
+    COMMAND,
+    PIPE,
+    SEMICOLON,
+    REDIRECTION_RIGTH,
+    REDIRECTION_LEFT
+} TokenType;
+
+typedef struct {
+    TokenType type;
+    char *value;
+} Token;
+
+typedef struct ast_node {
+    TokenType type;
+    char *value;
+    struct ast_node *left;
+    struct ast_node *right;
+} ast_node;
+
+void ast_parse_semicolon(ast_node *node);
+void ast_parse_pipe(ast_node *node);
+void ast_parse_redirection_rigth(ast_node *node);
+void ast_parse_redirection_left(ast_node *node);
+
+ast_node *create_ast_node(TokenType type, char *value);
+void free_ast_node(ast_node *node);
+ast_node *build_ast(char *input);
+
 void free_tokens(char **tokens);
 void print_tokens(char **tokens);
 char **get_tokens(char *str);
