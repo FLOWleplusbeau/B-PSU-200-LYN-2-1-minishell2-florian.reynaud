@@ -54,8 +54,10 @@ static void put_node_value(ast_node *node)
     my_putstr("\n");
 }
 
-static void print_ast_tree(ast_node *node, int level) {
-    if (node == NULL) return;
+static void print_ast_tree(ast_node *node, int level)
+{
+    if (node == NULL)
+        return;
     print_ast_tree(node->right, level + 1);
     for (int i = 0; i < level; i++) {
         my_putstr("    ");
@@ -72,6 +74,5 @@ ast_node *build_ast(char *input)
     ast_parse_pipe(root);
     ast_parse_redirection_rigth(root);
     ast_parse_redirection_left(root);
-    print_ast_tree(root, 0);
     return root;
 }
