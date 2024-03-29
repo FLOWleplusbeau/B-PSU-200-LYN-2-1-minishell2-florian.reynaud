@@ -18,7 +18,7 @@ SRC	=	src/main.c	\
 		src/my_perror.c	\
 		src/ast/ast.c	\
 		src/ast/parse.c	\
-		src/ast/execute.c	\
+		src/ast/ast_execute.c	\
 
 
 NAME = mysh

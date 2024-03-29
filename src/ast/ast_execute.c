@@ -16,7 +16,19 @@ static int execute_ast_command(ast_node *node, char ***env)
 
     if (node->left != NULL)
         rv = execute_ast_node(node->left, env);
-    rv = do_command(node->value, env);
+    if (node->value)
+        rv = do_command(node->value, env);
+    if (node->right != NULL)
+        rv = execute_ast_node(node->right, env);
+    return rv;
+}
+
+static int execute_ast_semicolon(ast_node *node, char ***env)
+{
+    int rv = 0;
+
+    if (node->left != NULL)
+        rv = execute_ast_node(node->left, env);
     if (node->right != NULL)
         rv = execute_ast_node(node->right, env);
     return rv;
@@ -25,6 +37,7 @@ static int execute_ast_command(ast_node *node, char ***env)
 static int execute_ast_pipe(ast_node *node, char ***env)
 {
     int rv = 0;
+    int fdtmp = dup(0);
     int pipefd[2];
 
     pipe(pipefd);
@@ -35,17 +48,19 @@ static int execute_ast_pipe(ast_node *node, char ***env)
     close(pipefd[0]);
     if (node->right != NULL)
         rv = execute_ast_node(node->right, env);
+    dup2(fdtmp, 0);
+    close(fdtmp);
     return rv;
 }
 
 int execute_ast_node(ast_node *node, char ***env)
 {
     switch (node->type) {
-        case COMMAND:
-            return execute_ast_command(node, env);
         case PIPE:
             return execute_ast_pipe(node, env);
+        case SEMICOLON:
+            return execute_ast_semicolon(node, env);
         default:
-            return 0;
+            return execute_ast_command(node, env);
     }
 }
