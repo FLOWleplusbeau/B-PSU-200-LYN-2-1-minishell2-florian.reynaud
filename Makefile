@@ -7,6 +7,7 @@
 
 SRC	=	src/main.c	\
 		src/tokens.c	\
+		src/do_command.c	\
 		src/execute_command.c	\
 		src/builtin_command/builtin_command.c	\
 		src/builtin_command/cd.c	\
@@ -17,6 +18,7 @@ SRC	=	src/main.c	\
 		src/my_perror.c	\
 		src/ast/ast.c	\
 		src/ast/parse.c	\
+		src/ast/execute.c	\
 
 
 NAME = mysh

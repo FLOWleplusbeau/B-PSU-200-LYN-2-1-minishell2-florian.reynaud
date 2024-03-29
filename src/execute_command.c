@@ -51,7 +51,7 @@ char **get_paths(char **env)
     return paths;
 }
 
-int execute_command_step(char **args, char **env)
+static int execute_command_step(char **args, char **env)
 {
     char **paths = get_paths(env);
     char *full_path;
@@ -92,3 +92,27 @@ int execute_command(char **args, char **env)
         return_value = 1;
     return return_value;
 }
+
+int execute_command_pipe(char **args, char **env, int *pipefd)
+{
+    pid_t pid = fork();
+    int return_value = 0;
+
+    switch (pid) {
+    case -1:
+        perror("fork");
+        return 1;
+    case 0:
+        close(pipefd[0]);
+        dup2(pipefd[1], STDOUT_FILENO);
+        close(pipefd[1]);
+        return_value = execute_command_step(args, env);
+        break;
+    default:
+        wait(&return_value);
+    }
+    if (return_value != 0)
+        return_value = 1;
+    return return_value;
+}
+

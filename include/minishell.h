@@ -40,6 +40,7 @@ void ast_parse_redirection_left(ast_node *node);
 ast_node *create_ast_node(TokenType type, char *value);
 void free_ast_node(ast_node *node);
 ast_node *build_ast(char *input);
+int execute_ast_node(ast_node *node, char ***env);
 
 void free_tokens(char **tokens);
 void print_tokens(char **tokens);
@@ -47,6 +48,7 @@ char **get_tokens(char *str);
 int get_num_tokens(char **tokens);
 int execute_command(char **args, char **env);
 
+int do_command(char *command, char ***env);
 int execute_builtin_command(char **tokens, char ***env);
 int builtin_exit(char **tokens, int num_tokens);
 int builtin_cd(char **tokens, int num_tokens, char ***env);
@@ -61,5 +63,8 @@ int get_nb_env_args(char **tokens);
 
 void my_perror(char *str);
 void my_perror_command(char *str);
+
+int execute_command_pipe(char **args, char **env, int *pipefd);
+int do_command_pipe(char *command, char ***env, int *pipefd);
 
 #endif /* !MINISHELL_H_ */
