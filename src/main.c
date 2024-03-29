@@ -25,7 +25,7 @@ int choose_execute(char **tokens, char ***env)
 
 static char *get_input(void)
 {
-    char *input;
+    char *input = NULL;
     long unsigned int size_input = 0;
 
     size_input = getline(&input, &size_input, stdin);
@@ -78,6 +78,8 @@ int main(int ac, char **av, char **env)
     while (1) {
         put_prompt();
         input = get_input();
+        if (!input)
+            break;
         root = build_ast(input);
         return_value = execute_ast_node(root, &env);
         free_ast_node(root);

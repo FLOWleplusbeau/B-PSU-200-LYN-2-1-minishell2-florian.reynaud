@@ -18,7 +18,7 @@ static char *get_fullpath(char *path, char *command)
 {
     char *full_path = malloc(MAX_INPUT_SIZE);
 
-    full_path = my_strcat(full_path, path);
+    full_path = my_strcpy(full_path, path);
     full_path = my_strcat(full_path, "/");
     full_path = my_strcat(full_path, command);
     return full_path;

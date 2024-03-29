@@ -35,7 +35,7 @@ make_lib:	$(LIB_OBJ)
 	ar	rc	$(LIB_NAME)	lib/my/*.o
 
 compile:
-	gcc -g3 -o $(NAME) $(SRC) $(LIB_FLAG)
+	gcc -o $(NAME) $(SRC) $(LIB_FLAG) -g3
 
 clean:
 	rm -f $(LIB_OBJ)
