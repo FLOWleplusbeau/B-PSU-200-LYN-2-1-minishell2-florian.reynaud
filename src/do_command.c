@@ -32,7 +32,6 @@ static int choose_execute_pipe(char **tokens, char ***env, int *pipefd)
     return return_value;
 }
 
-
 int do_command(char *command, char ***env)
 {
     char **tokens;
